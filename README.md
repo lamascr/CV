@@ -280,7 +280,7 @@ Si necesitas ayuda con el despliegue:
 
 1. **GitHub Issues**: Si usas GitHub, abre un issue
 2. **Email**: carlos.lamas@email.com
-3. **LinkedIn**: [Carlos Lamas](https://linkedin.com/in/carlos-lamas-a75551150/)
+3. **LinkedIn**: [Carlos Lamas](https://www.linkedin.com/in/carlos-lamas-rodr%C3%ADguez/)
 
 ## 📄 Licencia
 

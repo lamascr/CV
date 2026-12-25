@@ -1,9 +1,9 @@
 // Service Worker para Carlos Lamas Portfolio
-// Versión: 1.0.0
+// Versión: 2.0.0
 
-const CACHE_NAME = 'carlos-lamas-portfolio-v1.0.0';
-const STATIC_CACHE = 'static-cache-v1';
-const DYNAMIC_CACHE = 'dynamic-cache-v1';
+const CACHE_NAME = 'carlos-lamas-portfolio-v2.0.0';
+const STATIC_CACHE = 'static-cache-v2';
+const DYNAMIC_CACHE = 'dynamic-cache-v2';
 
 // Archivos a cachear para funcionamiento offline
 const STATIC_FILES = [
@@ -11,15 +11,11 @@ const STATIC_FILES = [
     '/index.html',
     '/styles.css',
     '/animations.css',
-    '/script.js',
     '/app.js',
-    '/imgs/profile_photo_6.jpg',
-    '/imgs/cad_design_1.jpg',
-    '/imgs/cad_software_1.jpg',
-    '/imgs/maintenance_1.jpg',
-    '/imgs/maintenance_2.jpg',
-    '/imgs/blueprint_2.jpg',
-    '/cv/carlos-lamas-cv.pdf'
+    '/chatbot.css',
+    '/chatbot.js',
+    '/imgs/profile_photo_6.png',
+    '/cv/CV%20Carlos%20Lamas.pdf'
 ];
 
 // URLs externas a cachear
@@ -92,12 +88,15 @@ self.addEventListener('fetch', event => {
     }
 
     // Estrategia diferente según el tipo de recurso
-    if (isStaticFile(request.url)) {
-        // Cache First para archivos estáticos
-        event.respondWith(cacheFirstStrategy(request));
-    } else if (isImageFile(request.url)) {
+    if (request.method !== 'GET') {
+        return;
+    }
+    if (isImageFile(request.url)) {
         // Cache First con fallback para imágenes
         event.respondWith(cacheFirstWithFallback(request));
+    } else if (url.origin === self.location.origin) {
+        // Red primero para HTML, CSS, JS y PDF: así los cambios se ven al publicar
+        event.respondWith(networkFirstStrategy(request));
     } else if (isExternalResource(request.url)) {
         // Network First con cache fallback para recursos externos
         event.respondWith(networkFirstStrategy(request));

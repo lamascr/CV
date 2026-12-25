@@ -1,7 +1,7 @@
 {
   "name": "Carlos Lamas - Portafolio Profesional",
   "short_name": "Carlos Lamas",
-  "description": "Portafolio profesional de Carlos Lamas, Ingeniero Mecánico especializado en CAD, análisis estructural y mantenimiento industrial",
+  "description": "Portafolio profesional de Carlos Lamas, Ingeniero Mecánico especializado en mantenimiento y digitalización industrial",
   "version": "1.0.0",
   "start_url": "/",
   "scope": "/",
@@ -81,7 +81,7 @@
       "name": "Descargar CV",
       "short_name": "CV",
       "description": "Descargar el currículum de Carlos Lamas",
-      "url": "/cv/carlos-lamas-cv.pdf",
+      "url": "/cv/CV%20Carlos%20Lamas.pdf",
       "icons": [
         {
           "src": "imgs/cv-icon.png",
@@ -93,7 +93,7 @@
       "name": "LinkedIn",
       "short_name": "LinkedIn",
       "description": "Ver perfil de LinkedIn",
-      "url": "https://linkedin.com/in/carlos-lamas-a75551150/",
+      "url": "https://www.linkedin.com/in/carlos-lamas-rodr%C3%ADguez/",
       "icons": [
         {
           "src": "imgs/linkedin-icon.png",
